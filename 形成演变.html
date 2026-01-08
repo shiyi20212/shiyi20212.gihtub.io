@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="Zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>形成演变</title>
+     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", "SimSun", sans-serif;
+        }
+
+        /* 整体背景色（淡茶绿，贴合茶文化调性） */
+         body {
+             background-color: #c1f2d4;
+         }
+
+        /* 顶部横批样式 */
+        .banner {
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(120deg, #f5f5dc, #e6f3e6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .banner h1 {
+            font-size: 48px;
+            color: #8b4513;
+            font-weight: 700;
+            letter-spacing: 8px;
+            text-shadow: 2px 2px 4px rgba(139,69,19,0.2);
+            background: url(https://picsum.photos/id/164/1200/180) no-repeat center;
+            background-size: cover;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        /* 主体容器样式 */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        /* 演变阶段卡片样式 */
+        .stage {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-bottom: 60px;
+            gap: 40px;
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+        }
+        .stage:hover {
+            transform: translateY(-5px);
+        }
+        .stage:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+        .stage-img {
+            width: 45%;
+            height: 320px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .stage-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: scale 0.5s ease;
+        }
+        .stage:hover .stage-img img {
+            scale: 1.05;
+        }
+        .stage-content {
+            width: 50%;
+        }
+        .stage-title {
+            font-size: 28px;
+            color: #2c3e50;
+            margin-bottom: 16px;
+            padding-left: 12px;
+            border-left: 4px solid #2ecc71;
+        }
+        .stage-time {
+            font-size: 16px;
+            color: #7f8c8d;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+        .stage-desc {
+            font-size: 18px;
+            color: #34495e;
+            line-height: 1.8;
+            text-align: justify;
+        }
+        @media (max-width: 992px) {
+            .stage, .stage:nth-child(even) {
+                flex-direction: column;
+            }
+            .stage-img, .stage-content {
+                width: 100%;
+            }
+            .stage-img {
+                height: 250px;
+            }
+            .banner h1 {
+                font-size: 36px;
+                letter-spacing: 6px;
+            }
+        }
+        @media (max-width: 576px) {
+            .banner {
+                height: 140px;
+            }
+            .banner h1 {
+                font-size: 28px;
+                letter-spacing: 4px;
+            }
+            .stage {
+                padding: 20px;
+                margin-bottom: 40px;
+            }
+            .stage-img {
+                height: 200px;
+            }
+            .stage-title {
+                font-size: 24px;
+            }
+            .stage-desc {
+                font-size: 16px;
+            }
+        }
+
+        .header {
+            width: 100%;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            background-color: #fff;
+           
+        }
+        .header .logo {
+            display: flex;
+            align-items: center;
+            margin-right: 50px;
+            
+        }
+        .header .logo img {
+            width: 40px;
+            margin-right: 8px;
+        }
+        .header .logo h1 {
+            font-size: 18px;
+            color: #666;
+        }
+        .nav {
+            display: flex;
+            gap: 50px;
+            margin-left: auto;
+            
+        }
+        .nav a {
+            text-decoration: none;
+            color: #666;
+            font-size: 14px;
+           
+        }
+        .nav a:hover {
+            color: orangered;
+            text-decoration: underline;
+        }
+
+    </style>
+</head>
+<body>
+    
+
+    <div class="header">
+     <div class="logo">
+        <img src="211.png" alt="茶壶">
+        <h1>茶文化</h1>
+     </div>
+      <div class="nav">
+            <a href="index.html">首页</a>
+            <a href="形成演变.html">形成演变</a>
+            <a href="种类鉴别.html">种类鉴别</a>
+            <a href="茶具介绍.html">茶具介绍</a>
+            <a href="饮茶方法.html">饮茶方法</a>
+       
+        </div>
+    </div>
+        <!-- 顶部横批区域 -->
+    <div class="banner">
+        <h1>中华茶文化 源远流长</h1>
+    </div>
+
+    <!-- 主体内容区域 -->
+    <div class="container">
+        <!-- 阶段1：起源萌芽（先秦-西汉） -->
+        <section class="stage">
+            <div class="stage-img">
+                <img src="秦.jpg" alt="走丢了">
+            </div>
+            <div class="stage-content">
+                <h2 class="stage-title">起源萌芽 · 药食同源</h2>
+                <p class="stage-time">先秦时期 — 西汉初年</p>
+                <p class="stage-desc">功能单一：无独立饮用需求，核心围绕“药用解毒、祭祀祈福、食用果腹”，未体现茶的精神属性；从祭祀到食用，均集中于贵族、上层社会，平民接触极少，缺乏大众基础；依赖野生茶树，无人工规模化种植，加工方式仅为简单采摘处理，无复杂制茶工艺；未形成与茶相关的礼仪、习俗、文学创作，仅作为“物质载体”存在，尚未孕育出茶文化的雏形。</p>
+            </div>
+        </section>
+
+        <!-- 阶段2：形成发展（魏晋-南北朝） -->
+    
+         <section class="stage">
+             <div class="stage-img">
+                 <img src="魏晋.jpg" alt="走丢了">
+             </div>
+             <div class="stage-content">
+                 
+                 <h2 class="stage-title">形成发展 · 文人雅趣</h2>
+                 <p class="stage-time">魏晋南北朝时期</p>
+                 <p class="stage-desc">精神属性凸显：茶从“实用饮品”转向“文化符号”，承载文人的清雅追求、宗教的修行理念，不再局限于生理功能。阶层全面渗透：覆盖贵族、文人、僧侣、平民，形成多元化饮茶群体，饮茶场景扩展至清谈、修行、宴饮、日常休闲。文化多元融合：儒释道思想与茶文化深度交织，同时融入文学、书法、礼仪等元素，文化内涵初步成型。地域广泛传播：打破南北地域限制，饮茶风尚从南方辐射北方，为唐代“茶为国饮”奠定地域基础。</p>
+             </div>
+         </section>
+         <!-- 阶段3：鼎盛繁荣（唐代） -->
+         <section class="stage">
+             <div class="stage-img">
+                 <img src="唐.jpg" alt="走丢了">
+             </div>
+             <div class="stage-content">
+                 <h2 class="stage-title">鼎盛繁荣 · 茶道兴起</h2>
+                 <p class="stage-time">唐代</p>
+                 <p class="stage-desc">种植、制茶、饮茶、茶道理论、礼仪形成完整体系，从实践到理论全面成熟。打破阶层壁垒，覆盖皇室、文人、僧侣、平民，成为全民共识的生活方式与文化信仰。茶与儒释道思想深度融合（儒家重礼仪、佛家助禅定、道家养身心），精神内涵远超饮品本身。开启对外传播先河，成为中华优秀文化对外输出的核心载体之一。</p>
+             </div>
+         </section>
+         <!-- 阶段4：成熟精致（宋代） -->
+         <section class="stage">
+             <div class="stage-img">
+                 <img src="宋.jpg" alt="走丢了">
+             </div>
+             <div class="stage-content">
+                 <h2 class="stage-title">成熟精致 · 点茶斗茶</h2>
+                 <p class="stage-time">宋代</p>
+                 <p class="stage-desc">点茶法流程繁琐、标准严苛，斗茶将饮茶技艺推向竞技化、精细化巅峰，兼具实操性与观赏性。茶品（龙凤团茶）、茶器（建盏）工艺奢华，茶与艺术深度融合，形成独特的宋代茶生活美学。斗茶热潮贯穿皇室到平民，饮茶从生活习惯升级为全民追捧的文化风尚，参与度远超唐代。茶礼覆盖各类社交场景，规则明确、层次分明，成为宋代社交礼仪的核心组成部分。</p>
+             </div>
+         </section>
+         <!-- 阶段5：简化普及（明清） -->
+         <section class="stage">
+             <div class="stage-img">
+                 <img src="明清.jpg" alt="走丢了">
+             </div>
+             <div class="stage-content">
+                 <h2 class="stage-title">简化普及 · 散茶盛行</h2>
+                 <p class="stage-time">明清时期</p>
+                 <p class="stage-desc">制茶从复杂团茶到简易散茶，饮法从点茶到冲泡，回归本味，弱化形式主义。饮茶打破阶层限制，覆盖社会各群体，成为日常刚需，茶馆文化蓬勃发展。六大茶类成型，种植、加工、贸易产业链完善，茶学理论与茶具美学成熟。茶深度融入民俗、社交、家庭生活，从文化符号转变为全民生活方式。</p>
+             </div>
+         </section>
+         <!-- 阶段6：传承创新（近现代） -->
+         <section class="stage">
+             <div class="stage-img">
+                 <img src="CHA.webp" alt="走丢了">
+             </div>
+             <div class="stage-content">
+                 <h2 class="stage-title">传承创新 · 古今交融</h2>
+                 <p class="stage-time">近现代至今</p>
+                 <p class="stage-desc">坚守传统制茶技艺与“清雅、和谐”的精神内核，同时融合现代科技、消费趋势，让传统文化焕发现代活力。茶叶产业规模化、品牌化发展，与茶文化传播相互赋能，形成“产业支撑文化，文化带动产业”的良性循环。新式茶饮、数字传播吸引年轻群体，业态多元、风格包容，打破“茶文化老龄化”刻板印象。国内全民茶文化热潮持续升温，国际影响力不断提升，实现从“民族文化”到“世界文化”的跨越。</p>
+             </div>
+         </section>
+          <div style="width: 100%; background-color: #38536d; color: #fff; padding: 30px 0; text-align: center; margin-top: 50px;">
+         <div style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+             <div style="margin-bottom: 15px; font-size: 18px;">
+                 <span style="margin-right: 30px;">服务热线：<strong>111-123-4567</strong></span>
+                 <span>法律咨询：<strong>000-8765-4321</strong></span>
+             </div>
+             <p style="font-size: 14px; color: #bdc3c7; margin: 0;">© 2025 重庆安防职业学校 版权所有</p>
+         </div>
+     </div>
+     </div>
+    </div>
+ </body>
+ </html>

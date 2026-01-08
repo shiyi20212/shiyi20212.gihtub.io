@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>茶文化</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-s1swLUYcLBqAXHj7nWZcBD03oDfaVT4TaOQEaQGnSa65SsyckDHTlfGcB8+LOLkz" crossorigin="anonymous"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #f5f2eb;
+            padding-top: 80px; /* 为固定导航栏预留空间 */
+        }
+        /* 头部导航 - 固定定位 */
+        .header {
+            width: 100%;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            background-color: #fff;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 9999;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .header .logo {
+            display: flex;
+            align-items: center;
+            margin-right: 50px;
+        }
+        .header .logo img {
+            width: 40px;
+            margin-right: 8px;
+        }
+        .header .logo h1 {
+            font-size: 18px;
+            color: #8B4513;
+            margin: 0;
+        }
+        .nav {
+            display: flex;
+            gap: 50px;
+            margin-left: auto;
+        }
+        .nav a {
+            text-decoration: none;
+            color: #666;
+            font-size: 14px;
+        }
+        .nav a:hover {
+            color: #c86428;
+            text-decoration: underline;
+        }
+        /* 轮播横幅 */
+        .carousel-item img {
+            width: 100%;
+            height: 600px;
+            object-fit: cover;
+        }
+        #carouselExampleInterval {
+            margin-bottom: 30px;
+        }
+        
+        /* 内容区域背景 */
+        .content-wrapper {
+            background-color: #e8f0db;
+            padding: 40px 0;
+            margin-bottom: 30px;
+        }
+
+        /* 茶文化/茶的起源大模块 - 与茶类列表同宽度 */
+        .tea-module {
+            width: 80%;
+            margin: 0 auto 40px;
+            display: flex;
+            background-color: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        .tea-module:hover {
+            transform: scale(1.02);
+        }
+        .module-img {
+            width: 50%;
+            height: 400px;
+            object-fit: cover;
+        }
+        .module-text {
+            width: 50%;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .module-text h3 {
+            text-align: center;
+            color: #8B4513;
+            font-size: 28px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        .module-text p {
+            color: #5c4033;
+            line-height: 1.8;
+            font-size: 16px;
+        }
+        /* 茶类展示 - 关键修改：与上下模块同宽度80%，放大卡片 */
+        .types {
+            width: 80%; /* 与上下tea-module保持一致宽度，实现首尾对齐 */
+            margin: 0 auto 40px;
+        }
+        /* 6个茶类单行排列，均分宽度 */
+        .list {
+            display: flex;
+            justify-content: space-between; /* 强制首尾对齐，中间自动均分 */
+            align-items: center;
+            gap: 15px; /* 保留小间距，避免拥挤 */
+            padding: 0;
+        }
+        /* 放大茶类卡片 - 宽度自动均分，固定高度放大 */
+        .item {
+            flex: 1; /* 自动均分宽度，确保6个卡片填满容器 */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .item img {
+            width: 100%;
+            height: 150px; /* 放大图片高度 */
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border: 1px solid #eee;
+        }
+        /* 茶类文字样式 */
+        .item p {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 600;
+            text-align: center;
+        }
+        /* 各茶类文字颜色 */
+        .item:nth-child(1) p { color: #2e8b57; }
+        .item:nth-child(2) p { color: #c86428; }
+        .item:nth-child(3) p { color: #d4a017; }
+        .item:nth-child(4) p { color: #5c4033; }
+        .item:nth-child(5) p { color: #8a5a44; }
+        .item:nth-child(6) p { 
+            color: #f5f5dc; 
+            text-shadow: 0 0 2px #888;
+        }
+        /* 音乐控件 */
+        #music {
+            width: 100px;
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 999;
+        }
+        /* 底部样式 */
+        .footer {
+            width: 100%;
+            background-color: #a3b1af;
+            color: #fff;
+            padding: 30px 0;
+            text-align: center;
+        }
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        /* 响应式适配 */
+        @media (max-width: 768px) {
+            .nav { gap: 20px; }
+            .tea-module {
+                flex-direction: column;
+                width: 90%;
+            }
+            .module-img, .module-text { width: 100%; }
+            .module-img { height: 250px; }
+            .module-text h3 { font-size: 24px; }
+            /* 移动端茶类适配 */
+            .types { width: 90%; }
+            .list { flex-wrap: wrap; }
+            .item { flex: 1 1 30%; margin-bottom: 15px; }
+            .item img { height: 120px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 头部导航 -->
+    <div class="header">
+        <div class="logo">
+            <img src="211.png" alt="茶壶">
+            <h1>茶文化</h1>
+        </div>
+        <div class="nav">
+            <a href="index.html">首页</a>
+            <a href="形成演变.html">形成演变</a>
+            <a href="种类鉴别.html">种类鉴别</a>
+            <a href="茶具介绍.html">茶具介绍</a>
+            <a href="饮茶方法.html">饮茶方法</a>
+           
+        </div>
+    </div>
+
+    <!-- 轮播横幅 -->
+    <div id="carouselExampleInterval" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+            <div class="carousel-item active" data-bs-interval="2000">
+                <img src="a3cad624ba3d2c0584b3fc7e07ef4c59.jpg" class="d-block w-100" alt="横幅1">
+            </div>
+            <div class="carousel-item" data-bs-interval="2000">
+                <img src="23bb5ff706e62970301edc6b15f84fe9.jpg" class="d-block w-100" alt="横幅2">
+            </div>
+            <div class="carousel-item" data-bs-interval="2000">
+                <img src="2c530f6da5ee2f32f6abc6424a1fe956.jpg" class="d-block w-100" alt="横幅3">
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleInterval" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleInterval" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
+    </div>
+
+    <!-- 横幅下方内容区域 -->
+    <div class="content-wrapper">
+        <!-- 茶文化大模块 -->
+        <div class="tea-module">
+            <img class="module-img" src="茶的小图标.jpg" alt="茶文化配图">
+            <div class="module-text">
+                 <h3>中国茶文化</h3>
+                 <p>中国是茶的故乡，也是茶文化的发源地。茶，发乎神农，闻于鲁周公，兴于唐，盛于宋，普及于明清。它不仅仅是一种解渴的饮品，更是一种修身养性的生活方式。茶文化融合了儒、道、佛诸家思想，讲究“廉、美、和、敬”。在袅袅茶香中，我们品味的是千年的历史沉淀，感悟的是“清静和雅”的人生哲理。</p>
+            </div>
+        </div>
+
+        <!-- 茶类展示 - 6个茶类首尾对齐上下模块，卡片放大 -->
+        <div class="types">
+            <div class="list">
+                <div class="item">
+                    <img src="绿茶叶.png" alt="绿茶">
+                    <p>绿茶</p>
+                </div>
+                <div class="item">
+                    <img src="红茶叶.png" alt="红茶">
+                    <p>红茶</p>
+                </div>
+                <div class="item">
+                    <img src="黄茶叶.png" alt="黄茶">
+                    <p>黄茶</p>
+                </div>
+                <div class="item">
+                    <img src="黑茶叶.png" alt="黑茶">
+                    <p>黑茶</p>
+                </div>
+                <div class="item">
+                    <img src="乌龙茶叶.png" alt="乌龙茶">
+                    <p>乌龙茶</p>
+                </div>
+                <div class="item">
+                    <img src="白茶叶.png" alt="白茶">
+                    <p>白茶</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 茶的起源大模块 -->
+        <div class="tea-module" style="flex-direction: row-reverse;">
+            <img class="module-img" src="茶的起源首页图.jpg" alt="茶的起源配图">
+            <div class="module-text">
+                  <h3>茶之源流</h3>
+                  <p>茶，始于神农，闻于鲁周公，兴于唐，盛于宋。传说神农氏尝百草，日遇七十二毒，得茶而解之。这一古老的传说，赋予了茶神秘而神圣的起源。从最初的药用、食用，到后来的饮用，茶在中华大地历经数千年的演变。它不仅是一片叶子的故事，更是中华民族智慧的结晶，承载着深厚的历史底蕴与人文情怀。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 音乐控件 -->
+    <audio src="高山流水.mp3" controls id="music">
+
+    <!-- 底部 -->
+    <div class="footer">
+        <div class="footer-inner">
+            <div style="margin-bottom: 15px; font-size: 18px;">
+                <span style="margin-right: 30px;">服务热线：<strong>111-123-4567</strong></span>
+                <span>法律咨询：<strong>000-8765-4321</strong></span>
+            </div>
+            <p style="font-size: 14px; color: #bdc3c7; margin: 0;">© 2025 重庆安防职业学校 版权所有</p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js" integrity="sha384-BBtl+eGJRgqQAUMxJ7pMwbEyER4l1g+O15P+16Ep7Q9Q+zqX6gSbd85u4mG4QzX+" crossorigin="anonymous"></script>
+</body>
+</html>

@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>茶文化 - 种类鉴别</title>
+    <style>
+/* 全局样式 - 茶文化主题配色 */
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #f5f2e9; /* 浅米色/茶白色，符合茶文化的温润感 */
+    font-family: "Microsoft Yahei", "SimSun", sans-serif; /* 适配中文显示 */
+}
+
+.sub {
+    margin-bottom: 10px;
+    font-size: 40px;
+    color: #8B4513; /* 茶褐色/咖啡色，主标题颜色 */
+    font-weight: bold;
+}
+
+.page {
+    margin-bottom: 30px;
+    font-size: 25px;
+    color: #6b4226; /* 深棕色，副标题颜色 */
+    font-weight: 600;
+}
+
+.kind {
+    text-align: center;
+    width: 80%;
+    margin: 20px auto;
+}
+
+.pic {
+    width: 700px;
+    height: 500px;
+    border-radius: 8px; /* 图片圆角，更柔和 */
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1); /* 轻微阴影，提升质感 */
+    margin: 20px 0;
+}
+
+.oneo {
+    color: #5c4033; /* 深褐色，正文文字颜色 */
+    font-size: 14px;
+    line-height: 26px;
+    margin-bottom: 10px;
+    text-align: left; /* 正文左对齐，更易阅读 */
+}
+
+.zi {
+    font-size: 16px;
+    margin-bottom: 15px;
+    font-weight: bold;
+    color: #6b4226; /* 副标题同色系 */
+}
+
+.scroll-containe {
+    position: relative;
+    width: 100%;
+    height: calc(100vh - 80px); /* 自适应视口高度，减去头部高度 */
+    overflow: auto;
+    border: 0px solid #ccc; /* 修复原代码border值错误 */
+    display: flex;
+}
+
+.directory {
+    position: sticky;
+    top: 20px;
+    margin: 20px;
+    width: 120px;
+    padding: 20px;
+    background: #e8e0d0; /* 浅茶色侧边栏背景 */
+    text-align: center;
+    border-radius: 6px; /* 圆角 */
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08); /* 轻微阴影 */
+}
+
+.aoa a {
+    text-decoration: none;
+    color: #6b4226; /* 导航文字颜色 */
+    line-height: 28px;
+    display: grid;
+    padding: 4px 8px; /* 增加点击区域 */
+    border-radius: 4px; /* 圆角 */
+    transition: all 0.3s ease; /* 过渡效果更顺滑 */
+}
+
+.aoa a:hover {
+    color: white;
+    background-color: #c86428; /* 茶红色/赤褐色，更贴合茶文化 */
+    text-decoration: underline;
+    border-radius: 4px;
+}
+
+.header {
+    width: 100%;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    background-color: #ffffff; /* 头部白色背景 */
+    box-sizing: border-box;
+    border-bottom: 1px solid #e0d6c0; /* 浅茶色系边框 */
+    position: sticky;
+    top: 0;
+    z-index: 100; /* 头部置顶 */
+}
+
+.header .logo {
+    display: flex;
+    align-items: center;
+    margin-right: 50px;
+}
+
+.header .logo img {
+    width: 40px;
+    margin-right: 8px;
+}
+
+.header .logo h1 {
+    font-size: 18px;
+    color: #8B4513; /* logo文字茶褐色 */
+    margin: 0;
+}
+
+.nav {
+    display: flex;
+    gap: 50px;
+    margin-left: auto;
+}
+
+.nav a {
+    text-decoration: none;
+    color: #6b4226; /* 导航栏文字颜色 */
+    font-size: 14px;
+    padding: 8px 0;
+}
+
+.nav a:hover {
+    color: #c86428; /* 导航hover茶红色 */
+    text-decoration: underline;
+}
+
+/* 响应式调整 - 适配小屏幕 */
+@media (max-width: 1024px) {
+    .pic {
+        width: 100%;
+        height: auto;
+    }
+    .kind {
+        width: 90%;
+    }
+    .scroll-containe {
+        flex-direction: column;
+        height: auto;
+    }
+    .directory {
+        position: static;
+        width: 90%;
+        margin: 20px auto;
+    }
+    .aoa {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+    .aoa a {
+        width: 80px;
+    }
+}
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">
+            <img src="211.png" alt="茶壶">
+            <h1>茶文化</h1>
+        </div>
+        <div class="nav">
+            <a href="index.html">首页</a>
+            <a href="形成演变.html">形成演变</a>
+            <a href="种类鉴别.html">种类鉴别</a>
+            <a href="茶具介绍.html">茶具介绍</a>
+            <a href="饮茶方法.html">饮茶方法</a>
+          
+        </div>
+    </div>
+    
+    <div class="scroll-containe">
+        <!-- 可滚动的父容器 -->
+        <div class="directory">
+            <h3>种类鉴别</h3>
+            <div class="aoa">
+                <a href="#green-tea">绿茶</a>
+                <a href="#red-tea">红茶</a>
+                <a href="#wulong-tea">乌龙茶</a>
+                <a href="#white-tea">白茶</a>
+                <a href="#yellow-tea">黄茶</a>
+                <a href="#black-tea">黑茶</a>
+                <a href="#new-tea">花茶</a>
+                <a href="#com-tea">压缩茶</a>
+            </div>
+        </div>
+
+        <div class="kind">
+            <h1 class="sub">种类鉴别</h1>
+            <h2 class="page">认识中国六大茶家族</h2>
+            <img class="pic" src="kind.webp" alt="种类">
+            <p class="oneo">在中国，茶叶的分类并非基于形状或产地，
+                而是取决于其制作工艺。关键因素在于发酵，<br>
+                即茶叶在加工过程中的氧化程度。
+                这会影响茶叶的色泽、香气、风味，
+                甚至其在人体中的能量。<br> 从不发酵到全发酵再到后发酵，
+                每个工序都会赋予茶叶不同的“个性”。</p><hr>
+               
+            <div id="green-tea">
+                <h2 class="page">1. 绿茶：清新、清淡、叶香浓郁</h2>
+                <p><img class="pic" src="tea.green.webp" alt="绿茶"></p>
+                <p class="oneo"> <strong>它是什么：</strong> 绿茶不发酵。采摘后，
+                    茶叶会迅速加热以防止氧化，然后揉捻、干燥。
+                    这使得茶叶保持接近其自然形态。</p>
+                <p class="oneo"> <strong>味道：</strong> 清淡清新，略带草木或坚果的清香。
+                        茶汤呈淡绿色或黄色。清凉提神。</p>
+                <h3>著名类型:</h3>
+                <p class="oneo"><strong>·&nbsp;龙井</strong> 从 杭州：叶片扁平，剑形，
+                        有浓郁的豆香味。</p>
+                <p class="oneo"> <strong>·&nbsp;碧螺春</strong>  从 江苏：
+                            像螺旋一样卷曲，带有花香和果香。</p>
+                <p class="oneo"> <strong>·&nbsp;黄山毛峰</strong> 从 安徽：
+                                兰花香气，嫩芽如鸟舌。</p>
+                <p class="oneo"> <strong>如何冲泡：</strong> 用80°C (176°F) 的水倒入玻璃杯中，
+                          观赏茶叶的舞动。不要浸泡太久——新鲜茶叶最佳。</p><hr>
+            </div>
+            
+            <div id="red-tea">
+                <h2 class="page">2. 红茶（红茶）：温润、香甜、顺滑</h2>
+                <p><img class="pic" src="red.webp" alt=""></p>
+                <p class="oneo"><strong>它是什么：</strong>完全发酵茶。茶叶完全氧化，赋予红茶浓郁的风味和深色的色泽。
+                            在西方，由于干叶呈深色，红茶被称为“黑茶”。</p>
+                <p class="oneo"> <strong>味道：</strong> 醇厚、甜美、舒缓。
+                            香气中可能带有蜂蜜、水果或烤红薯的香气。茶性温。</p>
+                <h3>著名类型:</h3>
+                <p class="oneo"><strong>·&nbsp;祁门</strong> 来自安徽：淡淡的花香蜂蜜香气，非常适合下午茶。</p>
+                <p class="oneo"><strong>·&nbsp;正山小种</strong> 从 福建：原本是烟熏味，现在常常是花果味。</p>
+                <p class="oneo"> <strong>·&nbsp;滇红</strong> 来自云南：鲜红色的酒，蜂蜜味浓郁，适合搭配牛奶。</p>
+                <p class="oneo"><strong>如何冲泡：</strong>使用90–95°C (194–203°F) 的水。
+                            秋冬季节的理想选择。加牛奶或蜂蜜，更添温馨。</p><hr>
+            </div>
+            
+            <div id="wulong-tea">
+                <h2 class="page">3. 乌龙茶：香气浓郁</h2>
+                <p><img class="pic" src="wulong.webp" alt=""></p>
+                <p class="oneo"> <strong>它是什么：</strong> 半发酵茶，通常氧化温度为10-70°C（1TP89°T）。
+                                关键步骤是“揉搓” 茶叶，使边缘氧化，同时保持中心绿色。</p>
+                <p class="oneo"><strong>味道：</strong>层次丰富，口感复杂——花香四溢、果香四溢、矿物质气息浓郁<br>
+                                ，或带有蜂蜜的芬芳。颜色从金色到深橙色，均衡自然。</p>
+                <h3>著名类型:</h3>
+                <p class="oneo"><strong>·&nbsp;武夷岩茶</strong> 来自福建：
+                                矿物质“岩韵”，具有浓郁的风味（例如大红袍）。</p>
+                <p class="oneo"><strong>·&nbsp;铁观音</strong> 来自福建：
+                                兰花香，清新或烘焙风格。</p>
+                <p class="oneo"><strong>·&nbsp;凤凰单丛</strong>  从 粤：“一茶一香”——以蜜兰等浓郁的花香而闻名。</p>
+                <p class="oneo"><strong>如何冲泡：</strong>使用盖碗或宜兴茶壶等功夫茶具。
+                                大口倒茶，小口啜饮，享受多次冲泡的乐趣。</p><hr>
+            </div>
+            
+            <div id="white-tea">
+                <h2 class="page">4. 白茶：简单、纯净、温和</h2>
+                <p><img class="pic" src="white.webp" alt=""></p>
+                <p class="oneo"><strong>它是什么：</strong>轻度发酵（5-10%），仅需萎凋和干燥，
+                                    极少加工。 白茶被称为 茶类中的“活化石”。</p>
+                <p class="oneo"><strong>味道：</strong>细腻、甜美、顺滑。色泽呈淡金色，带有干草药、
+                                    枣子或新鲜干草的香气。<br> 口感醇厚，陈年潜力无限，口感更佳。</p>
+                <h3>著名类型:</h3>
+                <p class="oneo"><strong>·&nbsp;银针：</strong> 只有茶芽，上面覆盖着白色的绒毛，非常新鲜且珍贵。</p>
+                <p class="oneo"><strong>·&nbsp;白牡丹：</strong> 花蕾和一到两片叶子；花香浓郁，香气醇厚。</p>
+                <p class="oneo"><strong>·&nbsp;寿梅：</strong> 主要是叶子；味道更浓，通常陈年。</p>
+                <p class="oneo"><strong>如何冲泡：</strong>新鲜白茶，85°C (185°F)。陈茶可慢煮。夏季解暑的理想选择。</p><hr>
+            </div>
+            
+            <div id="yellow-tea">
+                <h2 class="page">5. 黄茶：稀少、温和、甜美</h2>
+                <p><img class="pic" src="yellow.webp" alt=""></p>
+                <p class="oneo"><strong>它是什么：</strong>像绿茶一样制作，但多了一个“变黄”步骤——蒸或包裹叶子，
+                                        让它们慢慢氧化。</p>
+                <p class="oneo"><strong>味道：</strong>口感柔和甜美，没有绿茶的草涩感。色泽金黄，温润顺滑。</p>
+                <h3>著名类型：</h3>
+                <p class="oneo"><strong>·&nbsp;君山银针</strong>  从 湖南：芽体笔直，以浸泡时“三起三落”而闻名。</p>
+                <p class="oneo"><strong>·&nbsp;霍山黄芽</strong>  安徽产：芽如鸟舌，香气浓郁，口感鲜嫩。</p>
+                <p class="oneo"><strong>如何冲泡：</strong>使用85°C (185°F) 的水。用玻璃杯或盖碗静静享用。不要浸泡太久。</p><hr>
+            </div>
+            
+            <div id="black-tea">
+                <h2 class="page">6. 黑茶：陈年泥土味</h2>
+                <p><img class="pic" src="black.webp" alt=""></p>
+                <p class="oneo"><strong>它是什么：</strong>后发酵茶。茶叶经过加工后，
+                                        需要经过数月甚至数年的时间缓慢发酵。黑茶越陈越香醇。</p>
+                <p class="oneo"><strong>味道：</strong>深沉醇厚。散发着木香、泥土香、
+                    干果香或陈年草药香。茶香温暖舒缓。</p>
+                <h3>著名类型：</h3>
+                <p class="oneo"><strong>·&nbsp;普洱（云南）：</strong>生普洱茶自然陈化
+                    （口感浓烈，早期尖锐）；<br> 熟普洱茶发酵迅速（口感顺滑，适合初学者）。</p>
+                <p class="oneo"><strong>·&nbsp;安化黑茶 （湖南）：</strong>以“千两茶”原木和松烟味而闻名。</p>
+                <p class="oneo"><strong>·&nbsp;六堡茶 (广西): </strong>浓郁的泥土气味，流行于南方潮湿地区。</p>
+                <p class="oneo"><strong>如何冲泡：</strong>用陶土茶壶或用锅煮陈年茶。有助于消化，适合寒冷天气。</p><hr>
+            </div>
+            
+            <div id="new-tea">
+                <h2 class="page">花茶</h2>
+                <h3>花香茶</h3>
+                <p><img src="flower.webp" alt="" class="pic"></p>
+                <p class="oneo"><strong>它们是什么：</strong>香茶是将 茶叶与茉莉花、
+                    桂花或玫瑰等鲜花分层铺放而成。茶叶吸收花香。</p>
+                <h3>热门混合茶:</h3>
+                <p class="oneo"><strong>·&nbsp;茉莉花绿茶：</strong>清爽怡人，深受中国人喜爱。</p>
+                <p class="oneo"><strong>·&nbsp;桂花乌龙茶：</strong>浓郁的花香，带有层次感。</p>
+                <p class="oneo"><strong>尖端：</strong>用80–90°C的水冲泡。
+                    避免浸泡过度，以保留香气。</p><hr>
+            </div>
+            
+            <div id="com-tea">
+                <h2 class="page">压缩茶</h2>
+                <p><img src="compress.webp" alt="" class="pic"></p>
+                <p class="oneo"><strong>它们是什么：</strong>为了便于储存和运输，将茶压制成饼、
+                    砖或球状。多为普洱茶或黑茶。</p>
+                <h3>流行形式:</h3>
+                <p class="oneo"><strong>·&nbsp;普洱饼：</strong>圆形圆盘（通常为 357 克），非常适合陈化。</p>
+                <p class="oneo"><strong>·&nbsp;黑茶砖：</strong>易于堆叠和储存。</p>
+                <p class="oneo"><strong>·&nbsp;千两茶原木：</strong>用竹子包裹，形状像树干——独特且值得收藏。</p>
+                <p class="oneo"><strong>尖端：</strong>用茶签轻轻掰碎。存放在阴凉干燥处。陈茶煮熟后味道更佳。</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

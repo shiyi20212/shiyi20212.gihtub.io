@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>茶具认识</title>
+    <style>
+      /* 全局样式重置 - 清除默认边距和内边距 */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Microsoft YaHei", sans-serif;
+      }
+      
+      /* 页面背景 - 明亮浅青色，更吸睛亮眼 */
+      body {
+        background-color: #d3fce8;
+        color: #263238;
+        line-height: 1.6;
+        padding: 0; /* 移除顶部padding，避免导航栏留白 */
+        padding-bottom: 2rem; /* 仅保留底部padding */
+        margin: 0; /* 关键：移除body默认边距 */
+      }
+
+      /* ========== 替换为第一段代码的顶部导航栏样式 - 完全一致 ========== */
+      .header-nav {
+        width: 100%;
+        padding: 10px 20px;
+        display: flex;
+        align-items: center;
+        background-color: #fff;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        /* 固定导航栏置顶，防止滚动时消失 */
+        position: sticky;
+        top: 0;
+        z-index: 999;
+        /* 确保导航栏无外间距，紧贴顶部 */
+        margin: 0;
+        border: none;
+      }
+      .header-nav .logo {
+        display: flex;
+        align-items: center;
+        margin-right: 50px;
+      }
+      .header-nav .logo img {
+        width: 40px;
+        margin-right: 8px;
+      }
+      .header-nav .logo h1 {
+        font-size: 18px;
+        color: #666;
+        margin: 0;
+        /* 覆盖原有h1样式，避免冲突 */
+        text-shadow: none;
+        letter-spacing: normal;
+        border: none;
+        padding: 0;
+      }
+      .header-nav .nav {
+        display: flex;
+        gap: 50px;
+        margin-left: auto;
+      }
+      .header-nav .nav a {
+        text-decoration: none;
+        color: #666;
+        font-size: 14px;
+      }
+      .header-nav .nav a:hover {
+        color: orangered;
+        text-decoration: underline;
+      }
+
+      /* 页面主标题 - 居中显示，高亮青色主色调 */
+      .page-main-title {
+        text-align: center;
+        color: #00897b;
+        margin: 3rem 0; /* 与导航栏保持间距 */
+        font-size: 2.2rem;
+        letter-spacing: 2px;
+        text-shadow: 0 2px 4px rgba(0, 137, 123, 0.1);
+      }
+
+      /* 茶具列表容器 - 响应式网格布局，适配不同屏幕 */
+      .tea-set-container {
+        width: 90%;
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2.5rem;
+      }
+
+      /* 单个茶具卡片 - 白色背景+圆角阴影，提升质感 */
+      .tea-set-card {
+        background-color: #ffffff;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0, 137, 123, 0.12);
+        transition: all 0.3s ease;
+      }
+
+      /* 卡片 hover 上浮+阴影加深效果 - 增强交互感 */
+      .tea-set-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 8px 20px rgba(0, 137, 123, 0.18);
+      }
+
+      /* 茶具介绍文字区域 - 内边距和排版优化 */
+      .tea-set-info {
+        padding: 1.5rem;
+      }
+
+      .tea-set-info h3 {
+        color: #00897b;
+        font-size: 1.5rem;
+        margin-bottom: 0.8rem;
+        border-left: 4px solid #4db6ac;
+        padding-left: 0.8rem;
+      }
+
+      .tea-set-info p {
+        color: #455a64;
+        font-size: 0.95rem;
+        line-height: 1.7;
+      }
+
+      /* 茶具图片容器 - 固定高度，溢出隐藏 */
+      .tea-set-img {
+        width: 100%;
+        height: 220px;
+        overflow: hidden;
+        cursor: pointer; /* 鼠标悬停显示手型，提示可点击 */
+      }
+
+      .tea-set-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover; /* 图片居中裁剪，避免变形 */
+        transition: transform 0.5s ease;
+      }
+
+      /* 图片 hover 放大效果 */
+      .tea-set-card:hover .tea-set-img img {
+        transform: scale(1.1);
+      }
+
+      /* 图片预览弹窗 - 初始隐藏，全屏覆盖 */
+      .img-modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.85);
+        z-index: 999;
+        justify-content: center;
+        align-items: center;
+      }
+
+      /* 弹窗内图片 - 自适应屏幕大小，最大宽高限制 */
+      .modal-img {
+        max-width: 90%;
+        max-height: 90%;
+        border: 5px solid #ffffff;
+        border-radius: 8px;
+      }
+
+      /* 关闭按钮 - 右上角固定位置，青色醒目样式 */
+      .close-btn {
+        position: absolute;
+        top: 20px;
+        right: 30px;
+        color: #4db6ac;
+        font-size: 2.2rem;
+        cursor: pointer;
+        transition: color 0.3s;
+      }
+
+      .close-btn:hover {
+        color: #00897b;
+      }
+
+      /* 响应式适配 - 小屏幕调整间距和字体 */
+      @media (max-width: 768px) {
+        /* 导航栏移动端适配 */
+        .header-nav {
+          padding: 10px 15px;
+        }
+        .header-nav .logo {
+          margin-right: 20px;
+        }
+        .header-nav .nav {
+          gap: 20px;
+        }
+        .header-nav .nav a {
+          font-size: 12px;
+        }
+
+        /* 页面标题适配 */
+        .page-main-title {
+          font-size: 1.8rem;
+          margin: 2rem 0;
+        }
+        
+        .tea-set-container {
+          gap: 1.5rem;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .header-nav .logo h1 {
+          font-size: 16px;
+        }
+        .header-nav .nav {
+          gap: 15px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ========== 替换为第一段代码的顶部导航栏 ========== -->
+    <div class="header-nav">
+      <div class="logo">
+        <img src="211.png" alt="茶壶">
+        <h1>茶文化</h1>
+      </div>
+      <div class="nav">
+        <a href="index.html">首页</a>
+        <a href="形成演变.html">形成演变</a>
+        <a href="种类鉴别.html">种类鉴别</a>
+        <a href="茶具介绍.html">茶具介绍</a>
+        <a href="饮茶方法.html">饮茶方法</a>
+      
+      </div>
+    </div>
+
+    <!-- 页面主标题（保留原有样式） -->
+    <h1 class="page-main-title">茶具介绍</h1>
+
+    <!-- 茶具列表主体 -->
+    <section class="tea-set-container">
+      <!-- 茶具1：紫砂壶 -->
+      <div class="tea-set-card">
+        <div class="tea-set-info">
+          <h3>紫砂壶</h3>
+          <p>
+            紫砂壶是中国特有的手工制造陶土工艺品，始于明朝正德年间。其透气性好，泡茶不易变味，能最大限度保留茶的香气，经久使用壶身会因茶汤滋养而变得温润光亮。
+          </p>
+        </div>
+        <div class="tea-set-img" onclick="openModal('img/紫砂壶.jpg')">
+          <img src="img/紫砂壶.jpg" alt="紫砂壶" />
+        </div>
+      </div>
+
+      <!-- 茶具2：盖碗 -->
+      <div class="tea-set-card">
+        <div class="tea-set-info">
+          <h3>盖碗</h3>
+          <p>
+            盖碗又称“三才碗”，由盖、碗、托三部分组成，分别代表天、地、人。它造型美观，使用方便，冲泡茶叶时便于观察茶汤颜色，适合冲泡龙井、碧螺春等绿茶。
+          </p>
+        </div>
+        <div class="tea-set-img" onclick="openModal('img/盖碗.jpg')">
+          <img src="img/盖碗.jpg" alt="盖碗" />
+        </div>
+      </div>
+
+      <!-- 茶具3：公道杯 -->
+      <div class="tea-set-card">
+        <div class="tea-set-info">
+          <h3>公道杯</h3>
+          <p>
+            公道杯又称茶海，主要作用是均匀茶汤浓度，使每位品茶者都能喝到口感一致的茶。同时它还能沉淀茶渣，让茶汤更加清澈，是功夫茶冲泡中不可或缺的茶具。
+          </p>
+        </div>
+        <div class="tea-set-img" onclick="openModal('img/公道杯.jpg')">
+          <img src="img/公道杯.jpg" alt="公道杯" />
+        </div>
+      </div>
+
+      <!-- 茶具4：品茗杯 -->
+      <div class="tea-set-card">
+        <div class="tea-set-info">
+          <h3>品茗杯</h3>
+          <p>
+            品茗杯是用来盛放茶汤的小杯子，体积小巧，便于手持品饮。材质多样，有陶瓷、玻璃、紫砂等，不同材质的品茗杯能带来不同的品茶体验，适合搭配不同种类的茶叶。
+          </p>
+        </div>
+        <div class="tea-set-img" onclick="openModal('img/品茗杯.jpg')">
+          <img src="img/品茗杯.jpg" alt="品茗杯" />
+        </div>
+      </div>
+
+      <!-- 茶具5：茶盘 -->
+      <div class="tea-set-card">
+        <div class="tea-set-info">
+          <h3>茶盘</h3>
+          <p>
+            茶盘是用来放置茶壶、茶杯等茶具的浅底器皿，主要作用是承接泡茶时的废水，保持桌面整洁。材质多为实木、竹制、陶瓷等，造型多样，兼具实用与装饰性。
+          </p>
+        </div>
+        <div class="tea-set-img" onclick="openModal('img/茶盘.jpg')">
+          <img src="img/茶盘.jpg" alt="茶盘" />
+        </div>
+      </div>
+
+      <!-- 茶具6：茶荷 -->
+      <div class="tea-set-card">
+        <div class="tea-set-info">
+          <h3>茶荷</h3>
+          <p>
+            茶荷是用来从茶叶罐中取茶的器具，形似小碟，一端有柄。它既能方便赏茶、估量投茶量，又能避免手部直接接触茶叶，保持茶叶洁净，是功夫茶礼仪中的重要茶具。
+          </p>
+        </div>
+        <div class="tea-set-img" onclick="openModal('img/茶荷.jpg')">
+          <img src="img/茶荷.jpg" alt="茶荷" />
+        </div>
+      </div>
+
+      <!-- 茶具7：茶针 -->
+      <div class="tea-set-card">
+        <div class="tea-set-info">
+          <h3>茶针</h3>
+          <p>
+            茶针又称茶通，外形细长如针，材质多为金属、竹木。主要用于疏通茶壶壶嘴，防止茶叶堵塞导致出水不畅，也可用于撬取紧压茶饼、茶砖，是茶具中的“小帮手”。
+          </p>
+        </div>
+        <div class="tea-set-img" onclick="openModal('img/茶针.jpg')">
+          <img src="img/茶针.jpg" alt="茶针" />
+        </div>
+      </div>
+
+      <!-- 茶具8：茶漏 -->
+      <div class="tea-set-card">
+        <div class="tea-set-info">
+          <h3>茶漏</h3>
+          <p>
+            茶漏是放在公道杯口的漏斗状器具，内置细密滤网，泡茶时将其架在杯口，可过滤茶汤中的茶渣、碎叶，让茶汤更加清澈纯净，提升品茶口感。
+          </p>
+        </div>
+        <div class="tea-set-img" onclick="openModal('img/茶漏.jpg')">
+          <img src="img/茶漏.jpg" alt="茶漏" />
+        </div>
+      </div>
+
+      <!-- 新增茶具9：茶宠 -->
+      <div class="tea-set-card">
+        <div class="tea-set-info">
+          <h3>茶宠</h3>
+          <p>
+            茶宠是茶桌上的趣味摆件，多为紫砂或陶瓷材质，常见造型有金蟾、貔貅、生肖等。品茶时以茶汤淋浇茶宠，长期养护会使其表面温润莹亮，兼具观赏与把玩价值。
+          </p>
+        </div>
+        <div class="tea-set-img" onclick="openModal('img/茶宠.jpg')">
+          <img src="img/茶宠.jpg" alt="茶宠" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 图片放大弹窗 - 初始隐藏 -->
+    <div class="img-modal" id="imgModal" onclick="closeModal()">
+      <span class="close-btn" onclick="closeModal()">×</span>
+      <img class="modal-img" id="modalImg" />
+    </div>
+
+    <script>
+      // 打开图片弹窗函数
+      function openModal(imgSrc) {
+        const modal = document.getElementById("imgModal");
+        const modalImg = document.getElementById("modalImg");
+        modal.style.display = "flex";
+        modalImg.src = imgSrc;
+      }
+
+      // 关闭图片弹窗函数
+      function closeModal() {
+        const modal = document.getElementById("imgModal");
+        modal.style.display = "none";
+      }
+    </script>
+  </body>
+</html>
